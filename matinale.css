@@ -1,0 +1,81 @@
+/* La Matinale d'Helena : feuille de style du gabarit validé le 28/11/2026.
+   Deux versions, blanche et noire : la noire reprend la blanche, couleurs inversées. Ne change pas les tailles ni
+   l'ordre des blocs sans accord : chaque réglage ci-dessous vient d'une de ses retouches. */
+:root { --paper: #FFFFFF; --ink: #111111; --soft: #444444; --box-bg: #111111; --box-ink: #FFFFFF; --accent: #C8201A; --accent-bg: #C8201A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="blanc"]) { --paper: #0E0E0E; --ink: #F4F4F2; --soft: #B8B8B4; --box-bg: #F4F4F2; --box-ink: #111111; --accent: #FF6A5E; }
+}
+:root[data-theme="noir"] { --paper: #0E0E0E; --ink: #F4F4F2; --soft: #B8B8B4; --box-bg: #F4F4F2; --box-ink: #111111; --accent: #FF6A5E; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; }
+a { color: var(--ink); }
+.page { padding: 24px 20px 48px; }
+.col { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.black { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+.main { font-family: 'Caveat', cursive; font-weight: 700; }
+
+/* en-tête */
+.tete { display: flex; flex-direction: column; gap: 14px; }
+.tete-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.04em; color: var(--soft); }
+.choix { display: flex; gap: 4px; }
+.choix a, .choix button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--ink); background: none; color: var(--ink); text-decoration: none; padding: 0 12px; font: inherit; cursor: pointer; }
+.choix .actif { background: var(--ink); color: var(--paper); }
+.titre { border-top: 6px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 16px 0 14px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
+.titre h1 { margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(40px, 7.4vw, 92px); line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; }
+.slogan { margin: 0 0 4px; font-size: 38px; line-height: 1; color: var(--accent); }
+.promesse { margin: 0; font-size: 18px; line-height: 1.45; color: var(--soft); }
+
+/* l'actu à la une et le dessin */
+.une { display: flex; flex-direction: column; gap: 22px; }
+.une-haut { display: flex; flex-direction: column; gap: 16px; }
+.etiquettes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pastille { font-size: 14px; background: var(--ink); color: var(--paper); padding: 5px 10px; }
+.rubrique { font-size: 12px; letter-spacing: 0.06em; color: var(--accent); }
+.une-rang { display: flex; flex-wrap: wrap; gap: 24px 44px; align-items: flex-start; }
+.une-texte { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.une-texte h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; font-weight: 700; }
+.une-texte p { margin: 0; font-size: 19px; line-height: 1.6; text-align: justify; hyphens: auto; }
+.source { font-size: 15px; color: var(--soft); }
+.dessin { flex: 1 1 420px; max-width: 560px; margin: 0; border: 3px solid var(--ink); padding: 10px; background: var(--paper); }
+.dessin .pastille-rouge { display: inline-block; margin-bottom: 8px; font-size: 12px; background: var(--accent-bg); color: #ffffff; padding: 4px 8px; }
+.dessin img { display: block; width: 100%; height: auto; }
+.dessin figcaption { margin-top: 8px; font-size: 25px; line-height: 1.15; }
+/* un dessin au trait noir sur blanc passe en trait clair sur noir */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="blanc"]) .dessin .cadre.trait { filter: invert(1); } }
+:root[data-theme="noir"] .dessin .cadre.trait { filter: invert(1); }
+/* la signature est posée par-dessus le dessin, de la même main que « À demain matin. Helena » (demande du 28/11) :
+   le modèle d'image ne signe pas. Elle s'inverse avec le dessin en version noire. */
+.dessin .cadre { position: relative; container-type: inline-size; }
+/* un dessin au trait reste en noir et blanc même si le modèle y a glissé une couleur (essais du 28/11) */
+.dessin .cadre.trait img { filter: grayscale(1) contrast(1.15); }
+.dessin .signe { position: absolute; right: 3.5%; bottom: 2.5%; font-size: 7cqw; line-height: 1; color: #111111; transform: rotate(-4deg); pointer-events: none; }
+
+/* l'éclairage d'Helena */
+.eclairage-tete { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--ink); padding-top: 22px; }
+.eclairage-tete .kicker { font-size: 14px; color: var(--accent); }
+.eclairage-tete h2 { margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.05; }
+.chapeau { margin: 0; font-size: 22px; line-height: 1.4; font-style: italic; color: var(--soft); }
+.eclairage-corps { display: flex; flex-direction: column; gap: 16px; }
+.eclairage-corps p { margin: 0; font-size: 19px; line-height: 1.65; text-align: justify; hyphens: auto; }
+.retenir { background: var(--box-bg); color: var(--box-ink); padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 14px; }
+.retenir h3 { margin: 0; font-size: 15px; }
+.retenir .phrase { margin: 0; font-size: 24px; line-height: 1.35; font-weight: 600; }
+.retenir .texte { margin: 0; font-size: 19px; line-height: 1.55; text-align: justify; hyphens: auto; }
+
+/* les actus du jour */
+.actus { display: flex; flex-direction: column; gap: 4px; }
+.actus-tete { border-bottom: 4px solid var(--ink); padding-bottom: 10px; }
+.actus-tete h2 { margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 32px; text-transform: uppercase; }
+.actu { display: grid; grid-template-columns: clamp(92px, 18%, 200px) minmax(0, 1fr); gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--ink); }
+.actu .photo { aspect-ratio: 1 / 1; border: 2px solid var(--ink); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--soft); }
+.actu .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.actu .corps { display: flex; flex-direction: column; gap: 6px; }
+.actu h3 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; }
+.actu p { margin: 0; font-size: 18px; line-height: 1.55; text-align: justify; hyphens: auto; }
+
+/* pied */
+.pied { display: flex; flex-direction: column; gap: 22px; border-top: 6px solid var(--ink); padding-top: 22px; }
+.signature { margin: 0; align-self: flex-end; text-align: right; font-size: 40px; line-height: 1.05; transform: rotate(-3deg); }
+.avertissement { margin: 0; font-size: 11.5px; line-height: 1.55; font-style: italic; text-align: justify; hyphens: auto; color: var(--soft); }
