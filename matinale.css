@@ -1,6 +1,6 @@
 /* La Matinale d'Helena : feuille de style du gabarit validé le 28/11/2026.
    Deux versions, blanche et noire : la noire reprend la blanche, couleurs inversées. Ne change pas les tailles ni
-   l'ordre des blocs sans accord : chaque réglage ci-dessous vient d'une de ses retouches. */
+   l'ordre des blocs sans accord du propriétaire : chaque réglage ci-dessous vient d'une de ses retouches. */
 :root { --paper: #FFFFFF; --ink: #111111; --soft: #444444; --box-bg: #111111; --box-ink: #FFFFFF; --accent: #C8201A; --accent-bg: #C8201A; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="blanc"]) { --paper: #0E0E0E; --ink: #F4F4F2; --soft: #B8B8B4; --box-bg: #F4F4F2; --box-ink: #111111; --accent: #FF6A5E; }
@@ -19,6 +19,7 @@ a { color: var(--ink); }
 /* en-tête */
 .tete { display: flex; flex-direction: column; gap: 14px; }
 .tete-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.04em; color: var(--soft); }
+.tete-ligne .edition { color: var(--accent); font-weight: 500; }
 .choix { display: flex; gap: 4px; }
 .choix a, .choix button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--ink); background: none; color: var(--ink); text-decoration: none; padding: 0 12px; font: inherit; cursor: pointer; }
 .choix .actif { background: var(--ink); color: var(--paper); }
